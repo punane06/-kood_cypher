@@ -3,6 +3,14 @@ package cyphertools;
 import helpers.InputHelper;
 
 public class CypherTool {
+
+    private static final String[] BACON_TABLE = {
+        "AAAAA", "AAAAB", "AAABA", "AAABB", "AABAA", "AABAB", "AABBA", "AABBB", // A, B, C, D, E, F, G, H
+        "ABAAA", "ABAAB", "ABABA", "ABABB", "ABBAA", "ABBAB", "ABBBA", "ABBBB", // I, J, K, L, M, N, O, P
+        "BAAAA", "BAAAB", "BAABA", "BAABB", "BABAA", "BABAB", "BABBA", "BABBB", // Q, R, S, T, U, V, W, X
+        "BBAAA", "BBAAB"                                                        // Y, Z
+    };
+
     public static void main(String[] args) {
         // TO DO
     }
