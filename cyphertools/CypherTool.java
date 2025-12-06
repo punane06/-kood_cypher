@@ -1,16 +1,17 @@
 package cyphertools;
 
-import helpers.InputHelper;
+//import helpers.InputHelper;
 
 public class CypherTool {
     public static void main(String[] args) {
         // TO DO
+        System.out.println(encryptRot13("Test - Helllo World"));
     }
 
     public static InputData getInput() {
         InputData data = new InputData();
 
-        // TO DO
+        // TO DOyh
 
         return data;
     }
@@ -23,7 +24,7 @@ public class CypherTool {
 
         // TO DO
 
-        return encrypted;
+        return encrypted + s;
     }
 
     public static String decryptRot13(String s) {
