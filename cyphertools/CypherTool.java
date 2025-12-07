@@ -5,10 +5,17 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * 3 cypher methods: ROT13, Atbash and Baconian
+ */
 public class CypherTool {
 
+    // ===== CONSTANTS =====
+    
+    /** Each Baconian block is 5 characters long */
     private static final int BACON_BLOCK = 5;
 
+    /** Mapping table for A...Z characters to Baconian codes. Index 0 -> A, 1 -> B, .... */
     private static final String[] BACON_TABLE = {
         "AAAAA", "AAAAB", "AAABA", "AAABB", "AABAA", "AABAB", "AABBA", "AABBB", // A, B, C, D, E, F, G, H
         "ABAAA", "ABAAB", "ABABA", "ABABB", "ABBAA", "ABBAB", "ABBBA", "ABBBB", // I, J, K, L, M, N, O, P
@@ -16,6 +23,7 @@ public class CypherTool {
         "BBAAA", "BBAAB"                                                        // Y, Z
     };
 
+    /** Mapping table for Baconian codes to A...Z chars */
     private static final Map<String, Character> BACON_DECODE = initializeBaconDecode();
 
     private static Map<String, Character> initializeBaconDecode() {
@@ -75,6 +83,10 @@ public class CypherTool {
 
     // ==============  Baconian  ==============
 
+    /**
+     * Baconian encodes each A-Z and a-z character as a 5-character block from the BACON_TABLE.
+     * Non-letter characters are copied as-is.
+     * */
     public static String encryptBaconian(String s) {
         StringBuilder encrypted = new StringBuilder(s.length() * BACON_BLOCK); // Estimated max size
 
@@ -94,6 +106,9 @@ public class CypherTool {
         return encrypted.toString();
     }
 
+    /**
+     * Deccrypts Baconian encoded string.
+     * */
     public static String decryptBaconian(String s) {
         StringBuilder decrypted = new StringBuilder(s.length());
 
@@ -120,6 +135,8 @@ public class CypherTool {
         return decrypted.toString();
     }
 
+    // ================= Helpers =================
+
     private static boolean isBaconChunk(String s) {
         if (s.length() != BACON_BLOCK) return false;
         for (int i = 0; i < s.length(); i++) {
@@ -140,5 +157,5 @@ public class CypherTool {
     private static boolean isLowerCase(char c) {
         return c >= 'a' && c <= 'z';
     }
-    
+
 }
