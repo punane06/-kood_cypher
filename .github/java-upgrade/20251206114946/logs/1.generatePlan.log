@@ -1,7 +1,0 @@
-2025-12-06T11:49:46.646Z [INFO] Initializing project configuration...
-2025-12-06T11:49:46.647Z [INFO] Project c:\KADI\Koolitused\kood\cybertools\cypher is a maven project, try to get java version from pom.xml
-2025-12-06T11:49:46.651Z [INFO] Project java version: 17
-2025-12-06T11:49:46.652Z [INFO] Maven project detected.
-2025-12-06T11:49:46.652Z [INFO] Build tool type: mvn
-2025-12-06T11:49:46.685Z [ERROR] JDK is not provided or detected for Java 17.
-2025-12-06T12:16:57.515Z [ERROR] Failed to prepare project configuration or init upgrade options: Canceled.
