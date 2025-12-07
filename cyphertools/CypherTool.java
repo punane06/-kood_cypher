@@ -177,7 +177,7 @@ public class CypherTool {
 
         }
 
-        return encrypted + s;
+        return encrypted;
     }
 
     public static String decryptAtbash(String s) {
