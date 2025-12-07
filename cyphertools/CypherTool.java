@@ -140,8 +140,6 @@ public class CypherTool {
     // ============== ROT13 ==============
 
     public static String encryptRot13(String s) {
-        //String encrypted = "";
-
         // StringBuilder object 
         StringBuilder result = new StringBuilder();
 
@@ -187,7 +185,7 @@ public class CypherTool {
     public static String encryptAtbash(String s) {
         String encrypted = "";
 
-        // Rakendada Atbash (A <–> Z, B <–> Y, a <–> z jne)
+        // Rakendada Atbash (A <-> Z, B <-> Y, a <-> z jne)
         for (char c : s.toCharArray()) {
 
             // Suurtähed
