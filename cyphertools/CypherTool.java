@@ -6,7 +6,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 3 cypher methods: ROT13, Atbash and Baconian
+ * This class provides implementation of 3 cypher methods: ROT13, Atbash and Baconian.
+ * 
+ *  - ROT13: Shifts each letter by 13 positions.
+ *  - Atbash: Takes the mirrored character from the alphabet
+ *  - Baconian: Encodes each letter as 5 character blocks of A and B
  */
 public class CypherTool {
 
@@ -84,8 +88,11 @@ public class CypherTool {
     // ==============  Baconian  ==============
 
     /**
-     * Baconian encodes each A-Z and a-z character as a 5-character block from the BACON_TABLE.
+     * Encrypts a string into Baconian string. Each A-Z and a-z character as a 5-character block from the BACON_TABLE.
      * Non-letter characters are copied as-is.
+     * 
+     * @param s String to encrypt
+     * @return Decrypted string
      * */
     public static String encryptBaconian(String s) {
         StringBuilder encrypted = new StringBuilder(s.length() * BACON_BLOCK); // Estimated max size
@@ -107,7 +114,11 @@ public class CypherTool {
     }
 
     /**
-     * Deccrypts Baconian encoded string.
+     * Decrypts Baconian encoded string.
+     * Non Baconian blocks are copied as-is
+     * 
+     * @param s String to decrypt
+     * @return Decrypted string
      * */
     public static String decryptBaconian(String s) {
         StringBuilder decrypted = new StringBuilder(s.length());
@@ -137,6 +148,12 @@ public class CypherTool {
 
     // ================= Helpers =================
 
+    /**
+     * Checks if a string is a valid Baconian cipher block (5 characters of only A/B or a/b).
+     *
+     * @param s String to check
+     * @return true if string is a valid Baconian block, false otherwise
+     */
     private static boolean isBaconChunk(String s) {
         if (s.length() != BACON_BLOCK) return false;
         for (int i = 0; i < s.length(); i++) {
