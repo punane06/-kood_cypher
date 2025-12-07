@@ -20,7 +20,7 @@ The program lets the user:
 2. Select an encryption type:
    - **ROT13**
    - **Atbash**
-   - **Custom cipher** (third algorithm chosen/implemented by the team)
+   - **Baconian cypher**
 3. Input a message
 4. See the resulting encrypted/decrypted text
 
