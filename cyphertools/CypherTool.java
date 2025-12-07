@@ -41,14 +41,99 @@ public class CypherTool {
     }
 
     public static void main(String[] args) {
-        // TO DO
+        InputHelper.printHeader();
+
+        while (true) {
+            InputData data = getInput();
+
+            if (data == null || data.exit) {
+                break;
+            }
+
+            switch (data.cypher) {
+                case "baconian": {
+                    if ("encrypt".equals(data.operation)) {
+                        String result = encryptBaconian(data.message);
+                        System.out.println();
+                        System.out.println("Encrypted message (Baconian):");
+                        System.out.println(result);
+                    } else { // decrypt
+                        String result = decryptBaconian(data.message);
+                        System.out.println();
+                        System.out.println("Decrypted message (Baconian):");
+                        System.out.println(result);
+                    }
+                    System.out.println();
+                    break;
+                }
+                case "rot13": {
+                    if ("encrypt".equals(data.operation)) {
+                        String result = encryptRot13(data.message);
+                        System.out.println();
+                        System.out.println("Encrypted message (ROT13):");
+                        System.out.println(result);
+                    } else { // decrypt
+                        String result = decryptRot13(data.message);
+                        System.out.println();
+                        System.out.println("Decrypted message (ROT13):");
+                        System.out.println(result);
+                    }
+                    System.out.println();
+                    break;
+                }
+                case "atbash": {
+                    if ("encrypt".equals(data.operation)) {
+                        String result = encryptAtbash(data.message);
+                        System.out.println();
+                        System.out.println("Encrypted message (Atbash):");
+                        System.out.println(result);
+                    } else { // decrypt
+                        String result = decryptAtbash(data.message);
+                        System.out.println();
+                        System.out.println("Decrypted message (Atbash):");
+                        System.out.println(result);
+                    }
+                    System.out.println();
+                    break;
+                }
+                default:
+                    System.out.println("Unknown cypher. Please try again.\n");
+            }
+        }
+
+        System.out.println("Goodbye!");
     }
 
+    /**
+     * Prompts user for input parameters needed for encryption/decryption operations.
+     * Collects operation type (encrypt/decrypt), cipher method, and the message to process.
+     *
+     * @return InputData object containing user's input, or object with exit=true if user chose to exit
+     */
     public static InputData getInput() {
         InputData data = new InputData();
 
-        // TO DO
+        String operation = InputHelper.promptOperation();
+        if (operation == null) { // user typed exit
+            data.exit = true;
+            return data;
+        }
 
+        String cypher = InputHelper.promptCypher();
+        if (cypher == null) {
+            data.exit = true;
+            return data;
+        }
+
+        String message = InputHelper.promptMessage();
+        if (message == null) {
+            data.exit = true;
+            return data;
+        }
+
+        data.operation = operation;
+        data.cypher = cypher;
+        data.message = message;
         return data;
     }
 
