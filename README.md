@@ -36,3 +36,4 @@ The program keeps running and asking for new input until the user types `exit`.
 
 ```bash
 git clone https://gitea.kood.tech/merihkaner/cypher.git
+```
